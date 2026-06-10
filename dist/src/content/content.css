@@ -1,0 +1,185 @@
+#gesture-lens-cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 34px;
+  height: 34px;
+  display: none;
+  transform: translate(-9999px, -9999px);
+  z-index: 2147483647;
+  pointer-events: none;
+}
+
+#gesture-lens-cursor::before,
+#gesture-lens-cursor::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+#gesture-lens-cursor::before {
+  background:
+    linear-gradient(#0f172a, #0f172a) center 5px / 1px 8px no-repeat,
+    linear-gradient(#ffffff, #ffffff) center 6px / 2px 6px no-repeat,
+    linear-gradient(#0f172a, #0f172a) center calc(100% - 5px) / 1px 8px no-repeat,
+    linear-gradient(#ffffff, #ffffff) center calc(100% - 6px) / 2px 6px no-repeat,
+    linear-gradient(90deg, #0f172a, #0f172a) 5px center / 8px 1px no-repeat,
+    linear-gradient(90deg, #ffffff, #ffffff) 6px center / 6px 2px no-repeat,
+    linear-gradient(90deg, #0f172a, #0f172a) calc(100% - 5px) center / 8px 1px no-repeat,
+    linear-gradient(90deg, #ffffff, #ffffff) calc(100% - 6px) center / 6px 2px no-repeat;
+}
+
+#gesture-lens-cursor::after {
+  width: 6px;
+  height: 6px;
+  inset: 50% auto auto 50%;
+  margin-left: -3px;
+  margin-top: -3px;
+  border-radius: 50%;
+  background: #ff5500;
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+
+#gesture-lens-cursor[data-hot="true"]::after {
+  opacity: 1;
+}
+
+#gesture-lens-magnifier {
+  position: fixed;
+  display: none;
+  overflow: hidden;
+  z-index: 2147483646;
+  pointer-events: none;
+  border: 2px solid #0044ff;
+  border-radius: 2px;
+  background-color: rgba(248, 250, 252, 0.92);
+}
+
+.gesture-lens-viewport {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.gesture-lens-snapshot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  margin: 0;
+  pointer-events: none;
+}
+
+.gesture-lens-snapshot * {
+  animation: none !important;
+  caret-color: transparent !important;
+  pointer-events: none !important;
+  transition: none !important;
+}
+
+#gesture-lens-magnifier::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(rgba(15, 23, 42, 0.16), rgba(15, 23, 42, 0.16)) center / 1px 100% no-repeat,
+    linear-gradient(90deg, rgba(15, 23, 42, 0.16), rgba(15, 23, 42, 0.16)) center / 100% 1px no-repeat;
+}
+
+#gesture-lens-magnifier::after {
+  content: attr(data-zoom);
+  position: absolute;
+  left: 8px;
+  top: 8px;
+  padding: 2px 6px;
+  border: 1px solid rgba(15, 23, 42, 0.2);
+  background: rgba(255, 255, 255, 0.94);
+  color: #0f172a;
+  font-family: "IBM Plex Mono", "Geist Mono", "JetBrains Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+
+.gesture-click-ripple {
+  position: fixed;
+  width: 18px;
+  height: 18px;
+  margin-left: -9px;
+  margin-top: -9px;
+  pointer-events: none;
+  z-index: 2147483647;
+  animation: gestureClickConfirm 0.24s ease-out forwards;
+}
+
+.gesture-click-ripple::before,
+.gesture-click-ripple::after {
+  content: "";
+  position: absolute;
+  background: #ff5500;
+}
+
+.gesture-click-ripple::before {
+  left: 8px;
+  top: 1px;
+  width: 2px;
+  height: 16px;
+}
+
+.gesture-click-ripple::after {
+  left: 1px;
+  top: 8px;
+  width: 16px;
+  height: 2px;
+}
+
+@keyframes gestureClickConfirm {
+  from {
+    opacity: 1;
+    transform: scale(0.88);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(1.18);
+  }
+}
+
+.gesture-screenshot-flash {
+  position: fixed;
+  inset: 0;
+  background: #ffffff;
+  pointer-events: none;
+  z-index: 2147483647;
+  animation: gesture-screenshot-flash-anim 350ms ease-out forwards;
+}
+
+@keyframes gesture-screenshot-flash-anim {
+  0% { opacity: 0.85; }
+  100% { opacity: 0; }
+}
+
+#gesture-shot-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483645;
+  pointer-events: none;
+  background: rgba(15, 23, 42, 0.08);
+}
+
+#gesture-shot-box {
+  position: fixed;
+  border: 2px solid #0044ff;
+  background:
+    linear-gradient(rgba(0, 68, 255, 0.14), rgba(0, 68, 255, 0.14));
+  box-shadow:
+    0 0 0 9999px rgba(15, 23, 42, 0.16),
+    0 0 0 1px rgba(255, 255, 255, 0.9) inset;
+}
+
+#gesture-shot-overlay[data-mode="element"] #gesture-shot-box {
+  border-color: #ff5500;
+  background: rgba(255, 85, 0, 0.12);
+  box-shadow:
+    0 0 0 2px rgba(255, 255, 255, 0.9),
+    0 0 24px rgba(255, 85, 0, 0.28);
+}

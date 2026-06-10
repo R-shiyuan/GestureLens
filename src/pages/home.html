@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GestureLens 首页</title>
+  <link rel="stylesheet" href="./shared.css" />
+</head>
+<body>
+  <main class="page-shell home-page">
+    <header class="page-header">
+      <div>
+        <h1 class="page-title">GestureLens<br />手势浏览交互系统</h1>
+      </div>
+    </header>
+
+    <section class="section-block content-area">
+      <div class="grid-cards">
+        <article class="grid-card">
+          <span class="grid-index">01 / CURSOR</span>
+          <h3 class="grid-heading">虚拟光标</h3>
+          <p class="grid-desc">伸出食指移动手部，网页与控制台都会显示对应光标位置。</p>
+        </article>
+        <article class="grid-card">
+          <span class="grid-index">02 / CLICK</span>
+          <h3 class="grid-heading">捏合点击</h3>
+          <p class="grid-desc">拇指与食指捏合，在当前光标位置触发点击按钮或网页元素。</p>
+        </article>
+        <article class="grid-card">
+          <span class="grid-index">03 / LENS</span>
+          <h3 class="grid-heading">局部放大镜</h3>
+          <p class="grid-desc">五指张开并保持，开启跟随光标的局部放大窗。</p>
+        </article>
+        <article class="grid-card">
+          <span class="grid-index">04 / PANEL</span>
+          <h3 class="grid-heading">控制台移动</h3>
+          <p class="grid-desc">在控制台非按钮区域保持捏合并移动手部，可拖动控制台位置。</p>
+        </article>
+        <article class="grid-card">
+          <span class="grid-index">05 / SCROLL</span>
+          <h3 class="grid-heading">双指滚动</h3>
+          <p class="grid-desc">食指与中指并拢伸直，上下移动连续滚动并保留惯性。</p>
+        </article>
+        <article class="grid-card">
+          <span class="grid-index">06 / NAV</span>
+          <h3 class="grid-heading">页面返回 / 前进</h3>
+          <p class="grid-desc">使用控制台的后退、前进按钮，触发浏览历史页面切换。</p>
+        </article>
+        <article class="grid-card">
+          <span class="grid-index">07 / SHOT</span>
+          <h3 class="grid-heading">屏幕截图</h3>
+          <p class="grid-desc">OK 手势可保存全屏；选区截图两次捏合定框；元素截图对准元素捏合保存。</p>
+        </article>
+        <article class="grid-card">
+          <span class="grid-index">08 / FLOAT</span>
+          <h3 class="grid-heading">悬浮窗</h3>
+          <p class="grid-desc">控制台可切换为透明小窗，点击小窗任意处恢复完整控制台。</p>
+        </article>
+        <article class="grid-card">
+          <span class="grid-index">09 / VOICE</span>
+          <h3 class="grid-heading">语音命令输入</h3>
+          <p class="grid-desc">点击语音后可说出截图、返回首页、打开设置等命令，也可向输入框写入文本。</p>
+        </article>
+      </div>
+    </section>
+
+    <footer class="section-block button-area">
+      <div class="button-row">
+        <button class="ui-button primary" id="startBtn">控制台</button>
+        <button class="ui-button" id="settingsBtn">设置</button>
+      </div>
+    </footer>
+  </main>
+
+  <script type="module" src="./home.js"></script>
+</body>
+</html>

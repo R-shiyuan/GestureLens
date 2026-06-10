@@ -1,0 +1,1 @@
+import"./gestureClassifier-B1RMxkhn.js";import{e as n}from"./pageGesture-Bd_yU6zM.js";n();var t;(t=document.getElementById("startBtn"))==null||t.addEventListener("click",()=>{location.href="../control/control.html"});var e;(e=document.getElementById("settingsBtn"))==null||e.addEventListener("click",()=>{location.href="./settings.html"});

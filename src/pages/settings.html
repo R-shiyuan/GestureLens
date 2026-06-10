@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GestureLens 设置</title>
+  <link rel="stylesheet" href="./shared.css" />
+  <link rel="stylesheet" href="./settings.css" />
+</head>
+<body>
+  <main class="page-shell">
+    <header class="page-header">
+      <div>
+        <h1 class="page-title">GestureLens参数调校台</h1>
+      </div>
+      <aside class="meta-panel">
+        <span class="meta-label">配置状态</span>
+        <div class="meta-value">设置 / Live</div>
+      </aside>
+    </header>
+
+    <section class="settings-layout">
+      <div class="settings-main">
+        <section class="setting-block" data-setting="lensZoom">
+          <h2 class="setting-title">放大倍率</h2>
+          <p class="setting-desc">局部放大镜倍率</p>
+          <div class="choice-group" id="lensZoom">
+            <button class="choice-chip" data-value="1.5">1.5x</button>
+            <button class="choice-chip" data-value="2">2.0x</button>
+            <button class="choice-chip" data-value="2.5">2.5x</button>
+            <button class="choice-chip" data-value="3">3.0x</button>
+          </div>
+        </section>
+
+        <section class="setting-block" data-setting="lensSize">
+          <h2 class="setting-title">窗口尺寸</h2>
+          <p class="setting-desc">采样窗口边长</p>
+          <div class="choice-group" id="lensSize">
+            <button class="choice-chip" data-value="180">180</button>
+            <button class="choice-chip" data-value="220">220</button>
+            <button class="choice-chip" data-value="280">280</button>
+          </div>
+        </section>
+
+        <section class="setting-block" data-setting="pinchThreshold">
+          <h2 class="setting-title">捏合阈值</h2>
+          <p class="setting-desc">捏合灵敏度</p>
+          <div class="choice-group" id="pinchThreshold">
+            <button class="choice-chip" data-value="0.28">低</button>
+            <button class="choice-chip" data-value="0.35">中</button>
+            <button class="choice-chip" data-value="0.42">高</button>
+          </div>
+        </section>
+
+        <section class="setting-block" data-setting="scrollFactor">
+          <h2 class="setting-title">滚动速度</h2>
+          <p class="setting-desc">双指滚动速度</p>
+          <div class="choice-group" id="scrollFactor">
+            <button class="choice-chip" data-value="1000">慢速</button>
+            <button class="choice-chip" data-value="1500">中速</button>
+            <button class="choice-chip" data-value="2500">快速</button>
+          </div>
+        </section>
+
+        <section class="setting-block" data-setting="scrollTuning">
+          <h2 class="setting-title">滚动稳定性</h2>
+          <p class="setting-desc">调节双指滚动的启动灵敏度、单次幅度和平滑程度</p>
+          <div class="choice-line">
+            <span class="choice-label">启动灵敏度</span>
+            <div class="choice-group" id="scrollDeadZone">
+              <button class="choice-chip" data-value="0.004">灵敏</button>
+              <button class="choice-chip" data-value="0.006">均衡</button>
+              <button class="choice-chip" data-value="0.01">稳定</button>
+            </div>
+          </div>
+          <div class="choice-line">
+            <span class="choice-label">限幅</span>
+            <div class="choice-group" id="scrollMaxPerFrame">
+              <button class="choice-chip" data-value="24">柔和</button>
+              <button class="choice-chip" data-value="34">稳定</button>
+              <button class="choice-chip" data-value="48">快速</button>
+            </div>
+          </div>
+          <div class="choice-line">
+            <span class="choice-label">平滑</span>
+            <div class="choice-group" id="scrollSmoothing">
+              <button class="choice-chip" data-value="0.18">顺滑</button>
+              <button class="choice-chip" data-value="0.28">均衡</button>
+              <button class="choice-chip" data-value="0.42">跟手</button>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <aside class="preview-panel">
+        <p class="section-title">当前预览</p>
+        <div class="preview-table">
+          <div class="preview-row"><span>放大倍率</span><span id="previewLensZoom">2.0x</span></div>
+          <div class="preview-row"><span>窗口尺寸</span><span id="previewLensSize">220</span></div>
+          <div class="preview-row"><span>捏合档位</span><span id="previewPinchThreshold">中</span></div>
+          <div class="preview-row"><span>滚动档位</span><span id="previewScrollFactor">中</span></div>
+          <div class="preview-row"><span>滚动稳定</span><span id="previewScrollStability">0.006 / 34</span></div>
+        </div>
+
+        <div class="settings-actions">
+          <button class="ui-button primary" id="saveBtn">保存设置</button>
+          <button class="ui-button" id="controlBtn">控制台</button>
+          <button class="ui-button" id="homeBtn">首页</button>
+        </div>
+      </aside>
+    </section>
+
+    <div id="status">设置已保存</div>
+  </main>
+
+  <script type="module" src="./settings.js"></script>
+</body>
+</html>

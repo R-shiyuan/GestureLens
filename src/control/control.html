@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GestureLens 控制台</title>
+    <link rel="stylesheet" href="./control.css" />
+  </head>
+  <body>
+    <main class="deck">
+      <header class="deck-topbar">
+        <div>
+          <h1>GestureLens 控制台</h1>
+        </div>
+        <div class="topbar-tools">
+          <div class="status-module">
+            <p class="status-label">状态</p>
+            <p id="statusText">追踪器准备中</p>
+          </div>
+          <div class="primary-actions">
+            <button id="startBtn" class="deck-btn is-primary" type="button">开始</button>
+            <button id="stopBtn" class="deck-btn" type="button">停止</button>
+            <button id="homeBtn" class="deck-btn" type="button">首页</button>
+            <button id="settingsBtn" class="deck-btn" type="button">设置</button>
+            <button id="rebindBtn" class="deck-btn" type="button">重新绑定</button>
+            <button id="miniModeBtn" class="deck-btn" type="button">悬浮窗</button>
+          </div>
+        </div>
+      </header>
+
+      <section class="deck-grid">
+        <article class="camera-panel">
+          <div class="panel-head">
+            <p class="panel-kicker">摄像头输入</p>
+            <strong>实时追踪预览</strong>
+          </div>
+          <div class="camera-frame">
+            <video id="sourceVideo" autoplay playsinline muted hidden></video>
+            <canvas id="previewCanvas" width="640" height="480"></canvas>
+            <span class="corner tl"></span>
+            <span class="corner tr"></span>
+            <span class="corner bl"></span>
+            <span class="corner br"></span>
+            <div id="miniModeHint" class="mini-mode-hint" hidden>点击小窗恢复控制台</div>
+            <div id="previewPlaceholder" class="preview-placeholder">
+              <span>等待实时视频流</span>
+            </div>
+          </div>
+        </article>
+
+        <aside class="data-panel">
+          <div class="panel-head">
+            <p class="panel-kicker">系统数据</p>
+            <strong>实时读数</strong>
+          </div>
+
+          <div class="data-row">
+            <span>手势</span>
+            <strong id="gestureText">无手部</strong>
+          </div>
+          <div class="data-row">
+            <span>帧率</span>
+            <strong id="fpsText">0</strong>
+          </div>
+          <div class="data-row">
+            <span>捏合</span>
+            <strong id="pinchText">-</strong>
+          </div>
+          <div class="data-row">
+            <span>坐标</span>
+            <strong id="coordText">-</strong>
+          </div>
+          <div class="data-row data-row-wide">
+            <span>语音</span>
+            <strong id="voiceText">未启动</strong>
+          </div>
+        </aside>
+      </section>
+
+      <footer class="deck-actions">
+        <button id="navBackBtn" class="deck-btn" type="button">后退</button>
+        <button id="navForwardBtn" class="deck-btn" type="button">前进</button>
+        <button id="shotRectBtn" class="deck-btn" type="button">选区截图</button>
+        <button id="shotElementBtn" class="deck-btn" type="button">元素截图</button>
+        <button id="voiceBtn" class="deck-btn" type="button">语音</button>
+      </footer>
+    </main>
+
+    <script type="module" src="./control.js"></script>
+  </body>
+</html>

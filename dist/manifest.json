@@ -1,0 +1,58 @@
+{
+  "manifest_version": 3,
+  "name": "GestureLens",
+  "version": "1.0.0",
+  "description": "Gesture-based browser magnifier and interaction assistant.",
+  "permissions": [
+    "activeTab",
+    "tabs",
+    "storage",
+    "scripting",
+    "downloads",
+    "audioCapture"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "service-worker-loader.js",
+    "type": "module"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self';"
+  },
+  "action": {
+    "default_title": "GestureLens"
+  },
+  "content_scripts": [
+    {
+      "js": [
+        "assets/content.js-4ZBAz6FH.js"
+      ],
+      "matches": [
+        "<all_urls>"
+      ],
+      "css": [
+        "src/content/content.css",
+        "assets/content-BSIWvoAL.css"
+      ]
+    }
+  ],
+  "options_page": "src/pages/settings.html",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "web_accessible_resources": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "resources": [
+        "assets/content.js-4ZBAz6FH.js"
+      ],
+      "use_dynamic_url": false
+    }
+  ]
+}
